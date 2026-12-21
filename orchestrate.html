@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How I won HackerRank Orchestrate · Hamdan Esmail</title>
+  <meta name="description" content="How I split the work between AI and code for 500 campaign requests. Try a small interactive example of the budget rules.">
+  <meta name="theme-color" content="#131332">
+  <link rel="canonical" href="https://hamdanesmail.vercel.app/orchestrate.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How I won HackerRank Orchestrate · Hamdan Esmail">
+  <meta property="og:description" content="How I split the work between AI and code for 500 campaign requests. Try a small interactive example of the budget rules.">
+  <meta property="og:url" content="https://hamdanesmail.vercel.app/orchestrate.html">
+  <meta property="og:image" content="https://hamdanesmail.vercel.app/img/share.jpg">
+  <meta property="og:image:alt" content="Hamdan Esmail overlooking a pixel-art Sharjah sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <script src="js/budget.js" defer></script>
+  <link rel="stylesheet" href="css/story.css">
+</head>
+<body id="top">
+<header class="night">
+  <div class="inner">
+    <nav aria-label="Story navigation">
+      <a class="monogram" href="index.html" aria-label="Hamdan Esmail, home">HE.</a>
+      <a href="index.html#work"><svg class="icon back" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg> All work</a>
+      <a href="https://www.linkedin.com/in/hamdanesmail/">Say hello <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <h1>HackerRank<br>Orchestrate</h1>
+    <p>1st place · December 2026</p>
+  </div>
+</header>
+<main class="inner case">
+  <section>
+    <div>
+      <h2>Who gets the money?</h2>
+      <p>I had 24 hours to build an agent that could read 500 advertising briefs. For each one it had to pick the ads to fund, allocate the budget and explain the decision.</p>
+      <p>A convincing explanation can still hide a bad total. I let the model read the brief, inspect the ad when needed and write the explanation. I gave the arithmetic to code. Before saving a decision, the program checked the allocation against the rules.</p>
+      <a href="https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working/leaderboard" class="ink-link">Official leaderboard · 88.1/100 <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <aside class="demo" aria-labelledby="example">
+      <h3 id="example">Try a budget rule</h3>
+      <p>Two ads share $1,000. Ad A can get at most $600. Ask for more and see where the extra money goes.</p>
+      <div class="allocation">
+        <label for="request">Requested for A</label>
+        <output id="amount" for="request">$750</output>
+      </div>
+      <input type="range" id="request" min="0" max="1000" step="25" value="750" aria-describedby="verdict">
+      <div class="split" aria-hidden="true"><span></span></div>
+      <div class="allocation totals"><span>Ad A <output id="first" for="request">$600</output></span><span>Ad B <output id="second" for="request">$400</output></span></div>
+      <p id="verdict" aria-live="polite">A hits its cap. The remaining $150 of the request goes to B.</p>
+      <small>Illustrative example with fictional data. The original competition entry is private.</small>
+      <noscript>This example shows a $750 request. Turn on JavaScript to adjust it.</noscript>
+    </aside>
+  </section>
+  <section>
+    <h2>What the checks missed</h2>
+    <div>
+      <p>After the first pass, I audited all 500 answers with code and a second model. I also tested the judge on answers I’d deliberately broken to see what it would catch.</p>
+      <p>Three explanations each had a sentence wrong. I documented all three in my submission. A budget can add up perfectly while the text gets a detail wrong, so those checks need separate tests.</p>
+      <a href="index.html#selected" class="ink-link">Try my public projects <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="inner">
+    <div class="contact">
+      <a class="big" href="https://www.linkedin.com/in/hamdanesmail/">Say hello <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <div>
+        <a href="https://www.linkedin.com/in/hamdanesmail/">LinkedIn <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/HamdanEsmail">GitHub <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <div class="baseline"><span>Hamdan Esmail</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
+  </div>
+</footer>
+</body>
+</html>

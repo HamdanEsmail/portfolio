@@ -1,0 +1,89 @@
+/* Only the current picture and the one being loaded are needed. */
+.sky { opacity: 0 }
+.sky.shown { opacity: 1; transition: opacity .45s ease }
+.sky.leaving { opacity: 1; transition: none }
+.scene[data-phase="day"] .intro,
+.scene[data-phase="day"] nav,
+.scene[data-phase="sunrise"] .intro {
+  color: #0b1436;
+  text-shadow: none;
+}
+.scene:is([data-phase="day"],[data-phase="sunrise"]) .intro :is(h1,p) {
+  text-shadow: 0 1px 12px #ffffff30;
+}
+/* The palm crosses the rightmost links at desktop widths. */
+@media(min-width:681px) {
+  .scene[data-phase="day"] .sky[data-phase="day"]::after {
+    content:"";
+    position:absolute;
+    inset:0 0 auto;
+    height:24%;
+    background:radial-gradient(ellipse 45% 100% at 94% 0%, #c0ebffed 0%, #afe3ffbc 40%, transparent 84%);
+  }
+}
+.scene:is([data-phase="day"],[data-phase="sunrise"]) .primary {
+  color:var(--warm);background:var(--night);
+}
+.scene:is([data-phase="day"],[data-phase="sunrise"]) .primary:hover {
+  color:var(--night);background:var(--warm);
+}
+.scene:is([data-phase="day"],[data-phase="sunrise"]) a:focus-visible {
+  outline:3px solid var(--night);box-shadow:0 0 0 5px white;
+}
+.sky-control {
+  position:absolute;
+  left:3.7%;
+  bottom:clamp(16px,2.1vw,42px);
+  z-index:1;
+  font:600 clamp(.94rem,1.16vw,1.26rem)/1.15 var(--display);
+  letter-spacing:-.02em;
+  color:var(--warm);
+  font-variant-numeric:tabular-nums;
+}
+.sky-control button {
+  display:flex;
+  align-items:center;
+  gap:.6em;
+  border-radius:8px;
+  padding:.65em .8em;
+  min-height:44px;
+  letter-spacing:inherit;
+}
+#sky-trigger {
+  background:#10112cde;
+  backdrop-filter:blur(8px);
+  border:1px solid #fff5;
+  box-shadow:0 3px 12px #07051e28;
+}
+#sky-trigger:hover,#sky-trigger[aria-expanded="true"] {background:#121330}
+.sky-control svg {width:1.18em;height:1.18em;stroke-linecap:round;stroke-linejoin:round}
+.sky-symbol {color:#ffcf89}
+.sky-symbol > * {display:none}
+[data-phase="night"] > svg .moon, [data-phase="day"] > svg .sun,
+[data-phase="sunrise"] > svg .horizon, [data-phase="sunset"] > svg .horizon {display:block}
+#sky-trigger .chevron {width:1em;margin-left:.2em}
+#sky-trigger[data-phase="sunset"] .direction {transform-origin:12px 5px;transform:rotate(180deg)}
+[aria-expanded="true"] .chevron {transform:rotate(180deg)}
+#sky-options {
+  position:absolute;
+  bottom:calc(100% + .55em);
+  background:#11122f;
+  border:1px solid #ffffff44;
+  padding:.35em;
+  border-radius:12px;
+  box-shadow:0 6px 26px #05051e55;
+  width:min(17em,88vw);
+}
+#sky-options button {width:100%;font-size:.94em;gap:.8em}
+#sky-options time {margin-left:auto}
+#sky-options button::before {content:"";width:.62em;height:.62em;border:1px solid #fff8;border-radius:50%;background:transparent}
+#sky-options [aria-pressed="true"] {color:var(--apricot)}
+#sky-options [aria-pressed="true"]::before {background:currentColor;border-color:currentColor}
+#sky-options button:hover {background:#ffffff1a}
+#sky-options button:focus-visible {outline-offset:-2px}
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:680px) {
+  .sky-control {left:5%;bottom:4vw;font-size:.85rem}
+  #sky-trigger {min-height:40px}
+}
+@media(prefers-reduced-motion:reduce) {.sky.shown{transition:none}}

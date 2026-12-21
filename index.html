@@ -1,151 +1,290 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hamdan Esmail</title>
-<meta name="description" content="Hamdan Esmail builds small, finished software you can open. Nine live builds in seventeen days, each in its own world, and a guide to walk you through them.">
-<meta name="theme-color" content="#191410">
-<link rel="canonical" href="https://hamdanesmail.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://hamdanesmail.vercel.app/">
-<meta property="og:title" content="Hamdan Esmail">
-<meta property="og:description" content="Nine worlds, seventeen days. Every world is a live site I built.">
-<meta property="og:image" content="https://hamdanesmail.vercel.app/img/social.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add("js")</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hamdan Esmail · Creative engineer</title>
+  <meta name="description" content="I build AI tools, browser games and smart-home projects in the UAE. Explore my first-place HackerRank Orchestrate agent, try Aloud or wander through a moving forest.">
+  <meta name="theme-color" content="#131332">
+  <link rel="canonical" href="https://hamdanesmail.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hamdan Esmail · Creative engineer">
+  <meta property="og:description" content="A competition-winning AI agent, an oral exam that quotes you and a forest that moves at night.">
+  <meta property="og:url" content="https://hamdanesmail.vercel.app/">
+  <meta property="og:image" content="https://hamdanesmail.vercel.app/img/share.jpg">
+  <meta property="og:image:alt" content="Hamdan Esmail overlooking a pixel-art Sharjah sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/skyline.css">
+  <link rel="stylesheet" href="css/cabinet.css">
+  <script src="vendor/suncalc.js" defer></script>
+  <script src="js/skyline.js" defer></script>
+  <script src="js/cabinet.js" defer></script>
+  <script src="js/portfolio.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#about">Skip to About</a>
+<body id="top">
+<a class="skip" href="#work">Skip to work</a>
+<header class="scene">
+  <noscript><picture class="sky shown">
+    <source media="(max-width: 680px)" srcset="img/sharjah-mobile.webp">
+    <img fetchpriority="high" src="img/sharjah.webp" alt="">
+  </picture></noscript>
+  <div class="inner">
+    <nav aria-label="Main">
+      <a class="monogram" href="#top" aria-label="Hamdan Esmail, home">HE.</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/HamdanEsmail">GitHub <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a href="https://www.linkedin.com/in/hamdanesmail/">Say hello <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <div class="intro">
+      <h1>Hamdan<br>Esmail.</h1>
+      <p>Creative engineer. I build<br> AI tools, games and<br> things you can touch.</p>
+      <a class="primary" href="#work">Explore my work <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a>
+    </div>
+    <div class="sky-control" hidden>
+      <button type="button" id="sky-trigger" aria-expanded="false" aria-controls="sky-options" title="Preview the skyline">
+        <svg viewBox="0 0 24 24" class="sky-symbol" aria-hidden="true">
+          <path class="moon" d="M20.7 14.25A9 9 0 0 1 9.75 3.3 9 9 0 1 0 20.7 14.25Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+          <g class="horizon"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M3 10l2 1m16-1-2 1M12 2v6"/><path class="direction" d="M9 5l3-3 3 3"/></g>
+        </svg>
+        <span class="sky-label">Sharjah</span>
+        <svg viewBox="0 0 20 20" class="chevron" aria-hidden="true"><path d="m4 12 6-6 6 6"/></svg>
+      </button>
+      <div id="sky-options" role="group" aria-label="Skyline lighting" hidden>
+        <button type="button" data-mode="live">Live in Sharjah <time></time></button>
+        <button type="button" data-mode="sunrise">Sunrise</button>
+        <button type="button" data-mode="day">Day</button>
+        <button type="button" data-mode="sunset">Sunset</button>
+        <button type="button" data-mode="night">Night</button>
+      </div>
+      <span id="sky-status" class="sr-only" role="status"></span>
+    </div>
+  </div>
+</header>
+<main id="work">
+  <section class="cabinet" id="cabinet" aria-labelledby="cabinet-title">
+    <div class="inner">
+      <div class="cabinet-heading">
+        <h2 id="cabinet-title">Trophy cabinet</h2>
+        <p>3 first-place finishes</p>
+      </div>
+      <svg class="sprite-filter" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="sprite-alpha" color-interpolation-filters="sRGB">
+            <feComponentTransfer><feFuncA type="linear" slope="6" intercept="-4.45"/></feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+      <div class="shelf">
+        <a class="trophy" id="trophy-hackerrank" href="#hackerrank">
+          <span class="collectible" aria-hidden="true"></span>
+          <span class="engraving">HackerRank</span>
+        </a>
+        <a class="trophy" id="trophy-ayn" href="#ayn">
+          <span class="collectible" aria-hidden="true"></span>
+          <span class="engraving">AYN · <bdi lang="ar">عين</bdi></span>
+        </a>
+        <a class="trophy" id="trophy-ecohome" href="#ecohome">
+          <span class="collectible" aria-hidden="true"></span>
+          <span class="engraving">Digital EcoHome</span>
+        </a>
+      </div>
 
-<main>
-  <section class="run" id="run" aria-label="The nine builds">
-    <div class="stage" id="stage">
-      <div class="skin cur">
-        <h1>
-          <span class="word a">Hamdan</span>
-          <span class="word b">Esmail</span>
-        </h1>
-        <nav class="nav" aria-label="Main">
-          <a href="#run">Worlds</a>
-          <a href="#about">About</a>
-          <a class="btn" href="#hello">Say hello</a>
-        </nav>
-        <div class="band">
-          <div class="now">
-            <div class="bubble wait">
-              <div class="now-head"><p class="now-name">Falaj</p><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-              <p class="now-line">A falaj carries water to the fields. Mine carries my university's website to an AI, as ten tools.</p>
-              <a class="btn open" href="https://falaj.falaj.workers.dev/">Open Falaj</a>
-            </div>
-            <div class="guide-slot"></div>
+      <article class="award" id="hackerrank">
+        <div class="award-copy">
+          <h3>HackerRank Orchestrate</h3>
+          <strong>500 ad budget requests. 24&nbsp;hours.</strong>
+          <p>I let the model read each brief. My code calculated every dollar and checked the rules.</p>
+          <div class="award-actions">
+            <a class="story-link" href="orchestrate.html">Read the story <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working/leaderboard">Leaderboard <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </div>
-          <div class="window">
-            <div class="reel">
-              <a class="frame" href="https://falaj.falaj.workers.dev/" data-name="Falaj" data-bg="#191410" data-ink="#ffffff" data-line="A falaj carries water to the fields. Mine carries my university's website to an AI, as ten tools.">
-                <img src="img/falaj.webp" srcset="img/falaj-720.webp 720w, img/falaj.webp 1200w" sizes="(max-width: 860px) 92vw, 44vw" width="1200" height="750" alt="The Falaj site">
-                <span class="cap"><b>Falaj</b> A falaj carries water to the fields. Mine carries my university's website to an AI, as ten tools.</span>
-              </a>
-              <a class="frame" href="https://backed.hamdanesmail12-7a9.workers.dev/" data-name="Backed" data-bg="#ff7a1f" data-ink="#051016" data-line="Type one line about your startup. I find who funded companies like it, and quote the proof.">
-                <img src="img/backed.webp" srcset="img/backed-720.webp 720w, img/backed.webp 1200w" sizes="(max-width: 860px) 92vw, 44vw" width="1200" height="750" alt="The Backed site">
-                <span class="cap"><b>Backed</b> Type one line about your startup. I find who funded companies like it, and quote the proof.</span>
-              </a>
-              <a class="frame" href="https://standing.hamdanesmail12-7a9.workers.dev/" data-name="Standing" data-bg="#306a57" data-ink="#ffffff" data-line="Is this company still registered? I ask the official register and keep the receipt.">
-                <img src="img/standing.webp" srcset="img/standing-720.webp 720w, img/standing.webp 1200w" sizes="(max-width: 860px) 92vw, 44vw" width="1200" height="750" alt="The Standing site" loading="lazy">
-                <span class="cap"><b>Standing</b> Is this company still registered? I ask the official register and keep the receipt.</span>
-              </a>
-              <a class="frame" href="https://fineprint.hamdanesmail12-7a9.workers.dev/" data-name="Fineprint" data-bg="#f2eee3" data-ink="#1b1712" data-line="The pages you agree to without reading. I record every change, with the date and a screenshot.">
-                <img src="img/fineprint.webp" srcset="img/fineprint-720.webp 720w, img/fineprint.webp 1200w" sizes="(max-width: 860px) 92vw, 44vw" width="1200" height="750" alt="The Fineprint site" loading="lazy">
-                <span class="cap"><b>Fineprint</b> The pages you agree to without reading. I record every change, with the date and a screenshot.</span>
-              </a>
-              <a class="frame" href="https://redtape.hamdanesmail12-7a9.workers.dev/" data-name="Redtape" data-bg="#c6162d" data-ink="#ffffff" data-line="Opening a cafe in Austin, Manchester or Dubai? Every permit and fee, proved on its official page.">
-                <img src="img/redtape.webp" srcset="img/redtape-720.webp 720w, img/redtape.webp 1200w" sizes="(max-width: 860px) 92vw, 44vw" width="1200" height="750" alt="The Redtape site" loading="lazy">
-                <span class="cap"><b>Redtape</b> Opening a cafe in Austin, Manchester or Dubai? Every permit and fee, proved on its official page.</span>
-              </a>
-              <a class="frame" href="https://groundwork.hamdanesmail12-7a9.workers.dev/" data-name="Groundwork" data-bg="#344d6e" data-ink="#ffffff" data-line="One Philadelphia address, nine public records, every one linked to its source.">
-                <img src="img/groundwork.webp" srcset="img/groundwork-720.webp 720w, img/groundwork.webp 1200w" sizes="(max-width: 860px) 92vw, 44vw" width="1200" height="750" alt="The Groundwork site" loading="lazy">
-                <span class="cap"><b>Groundwork</b> One Philadelphia address, nine public records, every one linked to its source.</span>
-              </a>
-              <a class="frame" href="https://upstream.hamdanesmail12-7a9.workers.dev/" data-name="Upstream" data-bg="#fbfaf6" data-ink="#0c0a08" data-line="Where did that number come from? I follow a claim back to where it first appeared.">
-                <img src="img/upstream.webp" srcset="img/upstream-720.webp 720w, img/upstream.webp 1200w" sizes="(max-width: 860px) 92vw, 44vw" width="1200" height="750" alt="The Upstream site" loading="lazy">
-                <span class="cap"><b>Upstream</b> Where did that number come from? I follow a claim back to where it first appeared.</span>
-              </a>
-              <a class="frame" href="https://knock.hamdanesmail12-7a9.workers.dev/" data-name="Knock" data-bg="#242e4a" data-ink="#ffffff" data-line="I knocked on 590 company doors. Each row came back alive, slowing down or zombie.">
-                <img src="img/knock.webp" srcset="img/knock-720.webp 720w, img/knock.webp 1200w" sizes="(max-width: 860px) 92vw, 44vw" width="1200" height="750" alt="The Knock site" loading="lazy">
-                <span class="cap"><b>Knock</b> I knocked on 590 company doors. Each row came back alive, slowing down or zombie.</span>
-              </a>
-              <a class="frame" href="https://takehome.hamdanesmail12-7a9.workers.dev/" data-name="Takehome" data-bg="#e8e4d9" data-ink="#0c0a08" data-line="My university portal has no export button, and it locked 5 of my 17 courses. So I built the way out.">
-                <img src="img/takehome.webp" srcset="img/takehome-720.webp 720w, img/takehome.webp 1200w" sizes="(max-width: 860px) 92vw, 44vw" width="1200" height="750" alt="The Takehome site" loading="lazy">
-                <span class="cap"><b>Takehome</b> My university portal has no export button, and it locked 5 of my 17 courses. So I built the way out.</span>
-              </a>
-            </div>
-          </div>
-          <ol class="select" aria-label="Jump to a world"></ol>
         </div>
-        <p class="say">Nine worlds, seventeen days.<small>Scroll, or press 1 to 9. Every world is a live site I built.</small></p>
-      </div>
-      <div class="guide-layer" id="guide" role="img" aria-label="A small blocky figure of Hamdan in a white kandura and ghutra, your guide">
-        <span class="guide-ground"></span>
-        <canvas class="guide-2d" width="14" height="20"></canvas>
-        <canvas class="guide-3d" hidden></canvas>
-      </div>
+        <div class="score">
+          <strong>1st place</strong>
+          <time datetime="2026-12">Dec 2026</time>
+          <span>88.1 / 100</span>
+        </div>
+      </article>
+
+      <article class="award" id="ayn">
+        <div class="award-copy">
+          <h3>AYN · <bdi lang="ar">عين</bdi></h3>
+          <strong>1st place · Gaming for Good, 2026</strong>
+          <p>How can a child spot an unsafe conversation in the middle of a game? I built our team’s prototype from scratch for the Online Safety Hackathon at Rabdan Academy.</p>
+          <p>We designed the companion to analyse text and voice on the player’s device. That would let it offer guidance during a game without sending private conversations to a server.</p>
+          <div class="award-actions">
+            <a href="img/ayn.jpg" data-photo="AYN · Gaming for Good, Rabdan Academy">Award photo <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+        <a class="proof medal" href="img/ayn.jpg" data-photo="AYN · Gaming for Good, Rabdan Academy" aria-label="View the AYN award photo">
+          <img src="img/ayn.jpg" loading="lazy" width="3024" height="4032" alt="Hamdan holding the gold award for AYN at Rabdan Academy.">
+        </a>
+      </article>
+
+      <article class="award" id="ecohome">
+        <div class="award-copy">
+          <h3>Digital EcoHome</h3>
+          <strong>1st place · Mobile Apps and/or IoT Applications, April 2025</strong>
+          <p>I built a smart-home app from scratch for the American University of Sharjah School Computing Competition.</p>
+          <p>I connected 11 Arduino sensors to a single app. That gave us one place to check what was happening across the model house during the demo.</p>
+          <div class="award-actions">
+            <a href="img/eco-certificate.png" data-photo="First place · AUS School Computing Competition · 26 April 2025">Certificate <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="img/eco-team.png" data-photo="Digital EcoHome · The team at the AUS School Computing Competition">Team photo <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+        <a class="proof exhibit" href="img/eco-team.png" data-photo="Digital EcoHome · The team at the AUS School Computing Competition" aria-label="Open the full school announcement and team photo">
+          <img src="img/eco-team.png" loading="lazy" width="1264" height="1600" alt="The Digital EcoHome team with the smart-home model at AUS.">
+        </a>
+      </article>
     </div>
   </section>
 
-  <section class="about" id="about">
-    <div class="about-text">
-      <h2 data-rise style="--i:0">I build things<br>you can open.</h2>
-      <p class="statement" data-rise style="--i:1">I'm Hamdan. I study data science and AI at United Arab Emirates University, and I like software that is finished.</p>
-      <p data-rise style="--i:2">Finished means it has a live address, it works on a phone, and you can try it without asking me first. Every world above is one of those.</p>
-      <p data-rise style="--i:3">Most of what I make checks a claim against its source: a register, a price page, a permit office, my own university portal. When a tool of mine can't prove something, it says so and leaves the gap open. I would rather show a blank than a guess.</p>
-      <h3 data-rise style="--i:4">How I got here</h3>
-      <dl class="facts journey" data-rise style="--i:5">
-        <div><dt>2020</dt><dd>I looked after the computers at my father's business, for a staff of ten. I was the whole IT department.</dd></div>
-        <div><dt>2025</dt><dd>First place at the AUS High School Computing Competition with Digital EcoHome, a smart-home app that read eleven Arduino sensors.</dd></div>
-        <div><dt>2025</dt><dd>Finished school at the top of my class, and started Data Science and AI at UAEU.</dd></div>
-        <div><dt>2026</dt><dd>Two browser games for Hack Club Terra, a price model from 109,706 Dubai property sales, then nine builds in seventeen days for one TinyFish bounty round.</dd></div>
-      </dl>
-      <dl class="facts" data-rise style="--i:6">
-        <div><dt>Studying</dt><dd>B.Sc. in Data Science and Artificial Intelligence, United Arab Emirates University</dd></div>
-        <div><dt>Based</dt><dd>United Arab Emirates</dd></div>
-        <div><dt>Speaks</dt><dd>Arabic and English</dd></div>
-        <div><dt>Works in</dt><dd>TypeScript, Python, Dart, Cloudflare Workers, Phaser</dd></div>
-        <div><dt>Also made</dt><dd><a href="https://hamdanesmail.github.io/keepers-lantern/">Keeper's Lantern</a>, <a href="https://hamdanesmail.github.io/borrowed-alibi/">Borrowed Alibi</a>, <a href="https://hamdanesmail.github.io/dubai-property-prices/">Dubai property prices</a></dd></div>
-      </dl>
+  <section class="inner projects" aria-labelledby="selected">
+    <div class="section-title">
+      <h2 id="selected">Selected work</h2>
+      <a href="https://github.com/HamdanEsmail?tab=repositories">All repositories <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
-    <figure class="about-photo">
-      <div class="tilt"><img src="img/portrait-900.webp" srcset="img/portrait-900.webp 900w, img/portrait-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 40vw" width="1600" height="1516" alt="Hamdan Esmail in a white kandura and ghutra, adjusting his cuff, with window light falling across the wall behind him" loading="lazy"></div>
+      <details class="project" id="aloud" open>
+        <summary>
+          <span class="number" aria-hidden="true">01</span>
+          <span class="title">Aloud</span>
+          <span class="kind">Voice AI</span>
+          <svg class="toggle" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+        </summary>
+        <div class="project-body">
+          <div>
+            <h3>Can you explain it with your notes closed?</h3>
+            <p>Aloud turns your notes into an oral exam. Each mark needs a quote from your answer. If my code can’t find those words in the transcript, it throws the mark out.</p>
+            <div class="links">
+              <a class="blue" href="https://ardent-warbler-386.convex.site/" aria-label="Try Aloud">Live demo <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/HamdanEsmail/aloud" aria-label="Aloud source code">Source code <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+          <a class="shot" href="https://ardent-warbler-386.convex.site/" tabindex="-1" aria-label="Open Aloud"><img width="1200" height="900" loading="lazy" src="img/aloud.jpg" alt="An Aloud answer with individual phrases marked and checked against the transcript."></a>
+        </div>
+      </details>
+      <details class="project" id="lantern">
+        <summary>
+          <span class="number" aria-hidden="true">02</span>
+          <span class="title">The Keeper’s Lantern</span>
+          <span class="kind">Browser game</span>
+          <svg class="toggle" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+        </summary>
+        <div class="project-body">
+          <div>
+            <h3>Do you remember the way back?</h3>
+            <p>In this game I made for Hack Club Terra, you explore a forest with your father’s lantern. Get back to camp before the wolves come out. Tomorrow the paths will be different.</p>
+            <div class="links">
+              <a class="blue" href="https://hamdanesmail.github.io/keepers-lantern/" aria-label="Play The Keeper’s Lantern">Play game <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/HamdanEsmail/keepers-lantern" aria-label="The Keeper’s Lantern source code">Source code <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+          <a class="shot" href="https://hamdanesmail.github.io/keepers-lantern/" tabindex="-1" aria-label="Open The Keeper’s Lantern"><img width="1280" height="720" loading="lazy" src="img/lantern.jpg" alt="A small circle of lamplight in a dark forest with wolves nearby."></a>
+        </div>
+      </details>
+      <details class="project" id="dubai">
+        <summary>
+          <span class="number" aria-hidden="true">03</span>
+          <span class="title">Dubai property prices</span>
+          <span class="kind">Data science</span>
+          <svg class="toggle" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+        </summary>
+        <div class="project-body">
+          <div>
+            <h3>What did homes actually sell for in Dubai?</h3>
+            <p>I cleaned 109,706 sales across 147 communities. On 16,329 later sales, my price model brought the median absolute percentage error down from a 10.9% baseline to 7.8%.</p>
+            <div class="links">
+              <a class="blue" href="https://hamdanesmail.github.io/dubai-property-prices/" aria-label="Try Dubai property prices">Live demo <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/HamdanEsmail/dubai-property-prices" aria-label="Dubai property prices source code">Source code <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+          <a class="shot" href="https://hamdanesmail.github.io/dubai-property-prices/" tabindex="-1" aria-label="Open Dubai property prices"><img width="800" height="632" loading="lazy" src="img/dubai.png" alt="The price explorer comparing sales in Jumeirah Village Circle with Dubai as a whole."></a>
+        </div>
+      </details>
+      <details class="project" id="falaj">
+        <summary>
+          <span class="number" aria-hidden="true">04</span>
+          <span class="title">Falaj</span>
+          <span class="kind">Developer tools</span>
+          <svg class="toggle" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+        </summary>
+        <div class="project-body">
+          <div>
+            <h3>When’s the last day to withdraw from a course?</h3>
+            <p>I built ten read-only MCP tools around UAEU’s public website. An assistant can look up a course or deadline and show the page it read, when it checked and whether it used a cached copy.</p>
+            <div class="links">
+              <a class="blue" href="https://falaj.falaj.workers.dev/" aria-label="Try Falaj">Live demo <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/HamdanEsmail/falaj" aria-label="Falaj source code">Source code <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+          <a class="shot" href="https://falaj.falaj.workers.dev/" tabindex="-1" aria-label="Open Falaj"><img width="1200" height="750" loading="lazy" src="img/falaj.webp" alt="The bilingual Falaj homepage with an irrigation channel through an Al Ain palm grove."></a>
+        </div>
+      </details>
+      <details class="project" id="firstrole">
+        <summary>
+          <span class="number" aria-hidden="true">05</span>
+          <span class="title">FirstRole</span>
+          <span class="kind">Student tools</span>
+          <svg class="toggle" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+        </summary>
+        <div class="project-body">
+          <div>
+            <h3>Is that internship still open?</h3>
+            <p>I built FirstRole to help students compare listings without losing the original posting. It shows when each listing was checked and leaves missing details, like sponsorship, unknown.</p>
+            <div class="links">
+              <a class="blue" href="https://firstrole.hamdanesmail12-7a9.workers.dev/" aria-label="Try FirstRole">Live demo <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/HamdanEsmail/firstrole" aria-label="FirstRole source code">Source code <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+          <a class="shot" href="https://firstrole.hamdanesmail12-7a9.workers.dev/" tabindex="-1" aria-label="Open FirstRole"><img width="1425" height="1013" loading="lazy" src="img/firstrole.png" alt="FirstRole’s student job search page."></a>
+        </div>
+      </details>
+    <p class="collection"><a href="worlds.html">Nine Worlds <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <span>Nine web tools I built in seventeen days, from university searches to public records.</span></p>
+  </section>
+
+  <section class="inner about" id="about" aria-labelledby="bio">
+    <div>
+      <h2 id="bio">About me</h2>
+      <p class="quote">My first IT job was at my dad’s business. I was the whole department.</p>
+      <p>I looked after the computers for a team of ten. In 2025 I finished school and started studying data science and artificial intelligence at United Arab Emirates University.</p>
+      <p>I’m based in Sharjah and speak Arabic and English. If you have an idea for a project or need a hackathon teammate, tell me what you’re trying to build.</p>
+      <div class="links">
+        <a class="ink-link" href="https://www.linkedin.com/in/hamdanesmail/">Message me <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="img/graduation.jpg" data-photo="School graduation · Class of 2025">Graduation photo <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="img/portrait-900.webp" srcset="img/portrait-900.webp 900w, img/portrait-1600.webp 1600w" sizes="(max-width: 680px) 90vw,40vw" width="1600" height="1516" loading="lazy" alt="Hamdan in a white kandura and ghutra, adjusting his cuff.">
+      <div class="sticker" aria-hidden="true">
+        <span>also me<svg viewBox="0 0 90 50"><path d="M4 3Q13 49 82 37m-13-9 14 9-10 11"/></svg></span>
+        <img loading="lazy" src="img/guide.png" alt="">
+      </div>
     </figure>
   </section>
-
-  <section class="close" id="hello">
-    <div class="close-grid">
-      <div class="invite">
-        <h2>Pick a world.<br>Or say hello.</h2>
-        <a class="btn" href="https://github.com/HamdanEsmail">Find me on GitHub</a>
-      </div>
-      <div class="links">
-        <a href="https://github.com/HamdanEsmail">GitHub</a>
-        <a href="#run">Back to the worlds</a>
-        <span>Built by Hamdan Esmail in the United Arab Emirates.</span>
+</main>
+<footer>
+  <div class="inner">
+    <div class="contact">
+      <a class="big" href="https://www.linkedin.com/in/hamdanesmail/">Say hello <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <div>
+        <a href="https://www.linkedin.com/in/hamdanesmail/">LinkedIn <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/HamdanEsmail">GitHub <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </div>
-    <p class="wordmark" aria-hidden="true">Hamdan Esmail</p>
-  </section>
-</main>
-
-<script src="js/site.js" defer></script>
-<script type="module">
-/* The 3D guide loads after everything else. If it cannot (no WebGL, no network), the flat one stays. */
-try {
-  const { createGuide } = await import("./js/guide.js");
-  window.guideReady(createGuide);
-} catch (e) { /* the flat guide is already there */ }
-</script>
+    <div class="baseline"><span>Hamdan Esmail</span><a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div>
+  </div>
+</footer>
+<dialog id="photo" aria-labelledby="caption">
+  <form method="dialog">
+    <h2 id="caption">Photo</h2>
+    <button aria-label="Close image" autofocus><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </form>
+  <img alt="">
+  <a class="original" href="img/ayn.jpg" target="_blank" rel="noopener">Full resolution <svg class="icon up-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</dialog>
 </body>
 </html>

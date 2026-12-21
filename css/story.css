@@ -1,0 +1,27 @@
+.night h1{font-size:clamp(3.1rem,8.9vw,8.5rem);line-height:.93;letter-spacing:-.064em;font-weight:805;margin:4vw 0 1.9vw}
+.night p{margin:0;padding-bottom:4.6vw;color:var(--apricot);font-weight:670;font-size:clamp(1.1rem,2.5vw,2.45rem)}
+.case{width:min(88.7%,1320px)}
+.case section{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding-block:var(--gap);align-items:start}
+.case section+section{border-top:1px solid var(--rule)}
+.case h2{font-size:clamp(2.1rem,3.8vw,3.7rem)}
+.case p{margin-bottom:1em}
+.case h2+p,.demo h3+p{margin-top:1em}
+.demo{background:var(--night);color:var(--warm);border-radius:16px;padding:clamp(1.2rem,2.9vw,2.8rem);font-size:clamp(1rem,1.34vw,1.3rem)}
+.allocation{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:630}
+output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:0;accent-color:var(--apricot);height:44px}
+input[type=range]:focus-visible{outline-color:white}
+.split{width:100%;background:#abaafa;border-radius:5px;overflow:hidden;margin:1em 0 .4em}
+.split span{display:block;height:18px;background:var(--apricot);width:60%}
+.totals{margin-bottom:1.2em;font-size:1.14em}
+.totals span:first-child{color:var(--apricot)}
+.totals span:last-child{color:#c1c0ff}
+#verdict{min-height:3em}
+.demo small{color:#dad8eb;display:block;line-height:1.4}
+noscript{display:block;margin-top:1em}
+@media(max-width:840px){
+  .case section{grid-template-columns:100%;gap:1.6rem}
+  .night h1{font-size:13vw;margin-block:10vw 4vw}
+  .night p{padding-bottom:9vw}
+}
+
