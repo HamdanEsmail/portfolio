@@ -1,0 +1,115 @@
+/* The two things on the homepage that visitors can play with: the trophies that wake up and the letter with a lamp. */
+.wake {
+  margin-left:auto;order:-1;
+  min-height:44px;padding:.5em 1.05em;
+  border:2px solid var(--apricot);border-radius:999px;
+  color:var(--apricot);font-weight:720;font-size:clamp(1rem,1.5vw,1.45rem);line-height:1.15;letter-spacing:-.02em;white-space:nowrap;
+  transition:background .16s,color .16s;
+}
+.cabinet-heading h2 {order:-2}
+.wake:hover,.wake[aria-pressed="true"] {background:var(--apricot);color:var(--night)}
+.face {
+  position:absolute;top:var(--beam);left:50%;width:var(--tile);height:var(--tile);translate:-50% 0;
+  image-rendering:pixelated;pointer-events:none;
+  transition:translate .2s ease-out;
+}
+.trophy:hover .face,.trophy:focus-visible .face {translate:-50% -5%}
+.awake .collectible,.awake .face {animation:hop .5s cubic-bezier(.3,1.5,.6,1) both}
+.awake .trophy:nth-child(2) :is(.collectible,.face) {animation-delay:.13s}
+.awake .trophy:nth-child(3) :is(.collectible,.face) {animation-delay:.26s}
+.awake .trophy:nth-child(4) :is(.collectible,.face) {animation-delay:.39s}
+@keyframes hop {0%{transform:none}40%{transform:translateY(-7%) scale(.98,1.04)}75%{transform:scale(1.03,.96)}100%{transform:none}}
+.speech:not([hidden]) {
+  --tail:12%;
+  position:relative;
+  display:flex;align-items:center;justify-content:space-between;gap:.5em 2.5em;
+  margin:clamp(1.3rem,2.2vw,2.1rem) 2% 0;padding:.85em 1.3em;
+  background:var(--warm);color:var(--night);border-radius:.8em;
+  font-size:clamp(1.05rem,1.9vw,1.85rem);
+  animation:say .3s .1s both;
+}
+.speech::before {
+  content:"";position:absolute;bottom:calc(100% - 1px);left:var(--tail);translate:-50% 0;
+  width:1.5em;height:.85em;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%);
+  transition:left .3s cubic-bezier(.3,1.3,.6,1);
+}
+@keyframes say {from{opacity:0;transform:translateY(-.4em)}}
+.speech .line {font-weight:760;line-height:1.25;letter-spacing:-.03em;text-wrap:balance}
+.speech .unsaid {visibility:hidden}
+.speech .aside {flex:none;width:18em;font-size:.6em;font-weight:560;line-height:1.35;letter-spacing:-.01em;color:#3d3a5c}
+.speech a {white-space:nowrap;color:#2f35b8;font-weight:720;text-decoration:underline;text-underline-offset:.2em}
+.speech :focus-visible {outline-color:var(--night)}
+.sheet img {object-position:50% 30%}
+
+.title bdi {font-weight:600;font-size:.8em;letter-spacing:0;margin-left:.12em;color:#55555b}
+summary:hover .title bdi {color:inherit}
+.lamp-demo {--violet:#5b2be0}
+.letter {
+  position:relative;overflow:hidden;isolation:isolate;
+  background:#fff;border:1px solid #c9c7c4;border-radius:5px;
+  padding:clamp(1.1rem,2vw,2rem);
+}
+.live .letter {cursor:none;touch-action:pan-y}
+.live[data-state="cut"] .letter {cursor:auto}
+/* A fine woven band along the top edge, as on a cheque. */
+.letter::before {
+  content:"";position:absolute;inset:0 0 auto;height:9px;
+  background:repeating-linear-gradient(60deg,#7fb9b0 0 1px,transparent 1px 6px),repeating-linear-gradient(-60deg,#b59ad6 0 1px,transparent 1px 6px),#eef3f1;
+}
+.project-body .letter p {max-width:none;margin:0;font-size:clamp(1rem,1.32vw,1.28rem);line-height:1.45;color:#232330;letter-spacing:-.012em}
+.project-body .letter .from {display:grid;grid-template-columns:5em 1fr;font-size:clamp(.88rem,1.08vw,1.05rem);padding-bottom:.35em}
+.from span {color:#6a6a74}
+.mail {display:grid;gap:.75em;border-top:1px solid #dddbd6;margin-top:.7em;padding-top:1.1em}
+.secret mark {display:block;background:none;color:var(--violet);font-weight:640}
+.live .secret mark {
+  -webkit-mask-image:radial-gradient(circle 5.4em at var(--mx,-9em) var(--my,-9em),#000 45%,transparent 96%);
+  mask-image:radial-gradient(circle 5.4em at var(--mx,-9em) var(--my,-9em),#000 45%,transparent 96%);
+}
+.live[data-state="found"] .secret mark {-webkit-mask-image:none;mask-image:none;background:#eadfff;box-shadow:0 0 0 .3em #eadfff;border-radius:2px}
+.glow {display:none}
+.live .glow {
+  display:block;position:absolute;left:var(--lx,-20em);top:var(--ly,-20em);width:13em;height:13em;translate:-50% -50%;
+  border-radius:50%;pointer-events:none;mix-blend-mode:multiply;
+  background:radial-gradient(circle,#c5aaff 0,#d6c4ff 38%,#ebe2ff 58%,transparent 70%);
+}
+.live .glow::after {
+  content:"";position:absolute;inset:0;margin:auto;width:1.25em;height:1.25em;border-radius:50%;
+  border:3px solid var(--violet);
+}
+.secret {display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s .12s ease,opacity .2s}
+.secret mark {min-height:0;overflow:hidden}
+[data-state="cut"] .secret {grid-template-rows:0fr;border-top:2px dashed #b9b6c4}
+[data-state="cut"] .glow {display:none}
+.stamp {
+  position:absolute;right:6%;bottom:9%;
+  display:none;place-items:center;
+  border:3px solid;outline:1.5px solid;outline-offset:3px;border-radius:7px;padding:.3em .75em .4em;
+  color:#c22339;font:800 clamp(1rem,1.5vw,1.4rem)/1.1 var(--display);text-transform:uppercase;letter-spacing:.05em;
+  rotate:-8deg;mix-blend-mode:multiply;
+}
+.stamp bdi {font-size:1.35em;letter-spacing:0;line-height:1.35}
+[data-state="cut"] .stamp {display:grid;animation:stamp .28s .3s cubic-bezier(.2,1.2,.5,1) both}
+@keyframes stamp {from{opacity:0;scale:1.9}}
+.lamp-demo figcaption {
+  display:flex;align-items:center;justify-content:space-between;gap:.6em 1.2em;margin-top:.8em;min-height:3.1em;
+  font-size:clamp(.95rem,1.2vw,1.15rem);line-height:1.35;color:#404044;
+}
+.reveal {
+  flex:none;min-height:44px;padding:.45em 1em;border-radius:8px;
+  background:var(--violet);color:#fff;font-weight:650;letter-spacing:-.015em;
+}
+.reveal:hover {background:#4319bd}
+
+@media(max-width:680px) {
+  .cabinet-heading {flex-flow:row wrap;align-items:center;gap:.35rem 1rem}
+  .cabinet-heading h2 {width:100%}
+  .wake {order:0;font-size:1rem}
+  .speech:not([hidden]) {margin-inline:0;flex-direction:column;align-items:flex-start;padding:.9em 1.05em}
+  .speech .aside {width:auto;font-size:.86em}
+  .trophy .engraving {font-size:clamp(.72rem,3.2vw,1.3rem)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .awake .collectible,.awake .face,.speech:not([hidden]),[data-state="cut"] .stamp {animation:none}
+  .face,.secret,.speech::before {transition:none}
+  .trophy:hover .face,.trophy:focus-visible .face {translate:-50% 0}
+}

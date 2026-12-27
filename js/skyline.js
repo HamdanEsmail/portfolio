@@ -11,7 +11,7 @@
   const format = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
   });
-  // Fixed Sharjah location. No device location, network request or visitor timezone.
+  // A fixed point on the UAE coast. No device location, network request or visitor timezone.
   const lat = 25.35, lon = 55.39;
   let mode = "live";
   let current = null;
@@ -76,7 +76,7 @@
     const live = getPhase(now);
     const phase = mode === "live" ? live : mode;
     const name = choices.find(option => option.dataset.mode === phase).textContent.trim();
-    const liveLabel = "Sharjah · " + local;
+    const liveLabel = "UAE · " + local;
     const text = mode === "live" ? liveLabel : "Preview · " + name;
     label.textContent = text;
     trigger.dataset.phase = phase;
@@ -84,7 +84,7 @@
     options.querySelector("time").textContent = local;
     options.querySelector("time").dateTime = now.toISOString();
     // Announce a new scene without interrupting a screen reader on every minute.
-    const message = mode === "live" ? "Live in Sharjah, " + name : "Previewing " + name;
+    const message = mode === "live" ? "Live in the UAE, " + name : "Previewing " + name;
     if (status.textContent !== message) status.textContent = message;
     choices.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
     paint(phase);

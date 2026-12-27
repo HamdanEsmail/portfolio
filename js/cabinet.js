@@ -24,6 +24,7 @@
       tab.tabIndex = on ? 0 : -1;
       awards[i].hidden = !on;
     });
+    shelf.dispatchEvent(new CustomEvent("award", { detail: index }));
     if (remember) {
       // The fragment points to the shelf, so shared links keep the controls in view.
       try {

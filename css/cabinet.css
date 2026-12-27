@@ -1,4 +1,4 @@
-/* The shelf connects three independently selectable pixel-art objects. */
+/* The shelf connects four independently selectable pixel-art objects. */
 #work,#cabinet {scroll-margin-top:-1rem}
 .cabinet {
   background:#11112c;
@@ -16,8 +16,8 @@
 .sprite-filter {position:absolute}
 .shelf {
   margin:clamp(1.4rem,2.25vw,2.35rem) 2% 0;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  padding-inline:3.6%;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  padding-inline:1.5%;
   isolation:isolate;
   position:relative;
 }
@@ -58,6 +58,7 @@
   margin-top:var(--beam);
   transition:translate .2s ease-out;
 }
+#trophy-buildbreak .collectible {background:url(../img/trophy-buildbreak.webp) no-repeat center / 100%}
 #trophy-ayn .collectible {background-position:center}
 #trophy-ecohome .collectible {background-position:right center}
 .trophy:hover .collectible,.trophy:focus-visible .collectible {translate:0 -5%}
@@ -91,7 +92,7 @@
 .score time {text-transform:uppercase;letter-spacing:.03em}
 .projects {border-top:none}
 @media(max-width:680px) {
-  .cabinet {--tile:27vw;--beam:5vw}
+  .cabinet {--tile:22vw;--beam:5vw}
   .cabinet-heading {align-items:start;flex-direction:column;gap:.5rem}
   .cabinet-heading h2 {font-size:8.65vw}
   .cabinet-heading p {font-size:clamp(.9rem,3.7vw,1.2rem)}
