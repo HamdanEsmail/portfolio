@@ -18,7 +18,7 @@ Use the clock in the lower left to preview sunrise, day, sunset or night. Choose
 
 `js/skyline.js` uses the device clock, the Asia/Dubai time zone and a fixed point on the UAE coast. The four scenes change at dawn, the end of morning golden hour, the start of evening golden hour and dusk. [SunCalc 1.9.0](https://github.com/mourner/suncalc) calculates these times locally. The script and its [license](vendor/suncalc.LICENSE.txt) are in `vendor/`. The site checks each minute and when the tab becomes visible. It never asks for the visitor’s location.
 
-The original sunset files are `img/sharjah.webp` and `img/sharjah-mobile.webp`. The other pairs add `-sunrise`, `-day` or `-night` after `sharjah`. See `css/skyline.css` for the contrast changes and reduced motion settings.
+The original sunset files are `img/waterfront.webp` and `img/waterfront-mobile.webp`. The other pairs add `-sunrise`, `-day` or `-night` after `waterfront`. See `css/skyline.css` for the contrast changes and reduced motion settings.
 
 ## Explore the trophy cabinet
 
@@ -49,7 +49,7 @@ The current public origin is [hamdanesmail.vercel.app](https://hamdanesmail.verc
 
 ## Art and credits
 
-The portrait, voxel guide, event photos, school announcement and certificate are personal assets. The desktop and mobile waterfront illustrations and three of the pixel trophies were created with OpenAI image generation. The microphone trophy was drawn by a script on the foot of the first one. The profile banner and social image use the sunset scene. Fonts are served locally. Each has its OFL license in `fonts/`. The original Three.js license is in `vendor/`.
+The portrait, voxel guide, event photos are personal assets. The desktop and mobile waterfront illustrations and three of the pixel trophies were created with OpenAI image generation. The microphone trophy was drawn by a script on the foot of the first one. The profile banner and social image use the sunset scene. Fonts are served locally. Each has its OFL license in `fonts/`. The original Three.js license is in `vendor/`.
 
 The project previews come from [Object Lesson](https://github.com/HamdanEsmail/object-lesson-theatre), [Aloud](https://github.com/HamdanEsmail/aloud), [The Keeper’s Lantern](https://github.com/HamdanEsmail/keepers-lantern), [Dubai property prices](https://github.com/HamdanEsmail/dubai-property-prices) and [FirstRole](https://github.com/HamdanEsmail/firstrole). The previews on Nine Worlds come from the nine sites. Falaj’s Al Ain Oasis photography credits and CC BY-SA license links are on [the project page](https://falaj.falaj.workers.dev/).
 

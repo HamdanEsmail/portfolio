@@ -12,7 +12,7 @@
     timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
   });
   // A fixed point on the UAE coast. No device location, network request or visitor timezone.
-  const lat = 25.35, lon = 55.39;
+  const lat = 25, lon = 55;
   let mode = "live";
   let current = null;
   let pending = null;
@@ -38,7 +38,7 @@
     layer.className = "sky";
     layer.dataset.phase = phase;
     layer.setAttribute("aria-hidden", "true");
-    const asset = "img/sharjah" + (phase === "sunset" ? "" : "-" + phase);
+    const asset = "img/waterfront" + (phase === "sunset" ? "" : "-" + phase);
     const small = document.createElement("source");
     small.media = "(max-width: 680px)";
     small.srcset = asset + "-mobile.webp";

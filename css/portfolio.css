@@ -89,7 +89,7 @@ nav .icon,.story-link .icon{height:.85em;width:.85em;stroke-width:2.8}
 
 .proof{display:block;width:100%;aspect-ratio:1.35;position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in;background:#e7e4dc}
 .proof img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 57%;transition:transform .35s}
-.exhibit img{left:auto;width:208%;object-position:center 64%;transform-origin:75% 64%}
+.team img{object-position:50% 72%}
 .proof:hover img{transform:scale(1.025)}
 
 .ink-link,.blue,.collection a{color:var(--blue)}

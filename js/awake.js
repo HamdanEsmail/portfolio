@@ -22,7 +22,7 @@
   const actors = tabs.map((tab, i) => ({ tab, ...cast[tab.id], look: [0, 0], next: 0, blink: 0, open: 0, delay: i * 130 }));
 
   let awake = false, talking = null, until = 0, timer = 0, born = 0;
-  let pointer = null;
+  let pointer = null, near = true;
 
   function oval(ctx, cx, cy, rx, ry, fill, clip) {
     ctx.fillStyle = fill;
@@ -123,7 +123,7 @@
   function step() {
     if (!awake) return;
     const now = performance.now();
-    draw(now);
+    if (near) draw(now);
     if (line.dataset.start) {
       const shown = calm.matches ? Infinity : (now - Number(line.dataset.start)) / 26;
       const text = talking.say, n = Math.max(0, Math.min(text.length, Math.floor(shown)));
@@ -148,6 +148,14 @@
   function aim() {
     const band = speech.getBoundingClientRect(), box = talking.tab.getBoundingClientRect();
     speech.style.setProperty("--tail", (box.left + box.width / 2 - band.left) / band.width * 100 + "%");
+  }
+
+  // The shelf often sits at the edge of the screen. Bring the bubble in, but never push the trophies out.
+  function bring() {
+    const below = speech.getBoundingClientRect().bottom + 20 - innerHeight;
+    const room = shelf.getBoundingClientRect().top - 12;
+    const by = Math.min(below, room);
+    if (by > 0) window.scrollBy({ top: by, behavior: calm.matches ? "auto" : "smooth" });
   }
 
   const selected = () => Math.max(0, tabs.findIndex(tab => tab.getAttribute("aria-selected") === "true"));
@@ -175,14 +183,16 @@
       a.tab.querySelector(".collectible").after(a.canvas);
     }
     talk(selected(), 650);
+    bring();
     step();
   }
 
   button.hidden = false;
   button.addEventListener("click", () => wake(!awake));
-  shelf.addEventListener("award", event => { if (awake) talk(event.detail); });
+  shelf.addEventListener("award", event => { if (awake) { talk(event.detail); bring(); } });
   window.addEventListener("pointermove", event => { pointer = [event.clientX, event.clientY]; }, { passive: true });
   window.addEventListener("pointerdown", event => { pointer = [event.clientX, event.clientY]; }, { passive: true });
+  new IntersectionObserver(([entry]) => { near = entry.isIntersecting; }).observe(shelf);
   window.addEventListener("resize", () => { if (awake) aim(); });
   document.querySelectorAll("[data-wake]").forEach(link => {
     link.hidden = false;

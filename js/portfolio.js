@@ -7,6 +7,12 @@ function revealProject() {
 }
 revealProject();
 window.addEventListener("hashchange", revealProject);
+// A second click on the same link changes no address, so it has to open the entry itself.
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  const project = link && document.getElementById(link.hash.slice(1));
+  if (project instanceof HTMLDetailsElement) project.open = true;
+});
 
 // Keep the original image links useful when dialogs or JavaScript are unavailable.
 const photo = document.getElementById("photo");
