@@ -49,7 +49,7 @@ The current public origin is [hamdanesmail.vercel.app](https://hamdanesmail.verc
 
 ## Art and credits
 
-The portrait, voxel guide, event photos are personal assets. The desktop and mobile waterfront illustrations and three of the pixel trophies were created with OpenAI image generation. The microphone trophy was drawn by a script on the foot of the first one. The profile banner and social image use the sunset scene. Fonts are served locally. Each has its OFL license in `fonts/`. The original Three.js license is in `vendor/`.
+The portrait, voxel guide and event photos are personal assets. The desktop and mobile waterfront illustrations and three of the pixel trophies were created with OpenAI image generation. The microphone trophy was drawn by a script on the foot of the first one. The profile banner and social image use the sunset scene. Fonts are served locally. Each has its OFL license in `fonts/`. The original Three.js license is in `vendor/`.
 
 The project previews come from [Object Lesson](https://github.com/HamdanEsmail/object-lesson-theatre), [Aloud](https://github.com/HamdanEsmail/aloud), [The Keeper’s Lantern](https://github.com/HamdanEsmail/keepers-lantern), [Dubai property prices](https://github.com/HamdanEsmail/dubai-property-prices) and [FirstRole](https://github.com/HamdanEsmail/firstrole). The previews on Nine Worlds come from the nine sites. Falaj’s Al Ain Oasis photography credits and CC BY-SA license links are on [the project page](https://falaj.falaj.workers.dev/).
 
